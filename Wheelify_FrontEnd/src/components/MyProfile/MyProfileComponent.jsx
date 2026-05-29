@@ -24,7 +24,7 @@ const MyProfileComponent = () => {
     const fetchProfile = async () => {
       try {
         const response = await axios.get(
-          "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/get-profile-details",
+          "/api/v1/get-profile-details",
           {
             headers: { Authorization: `Bearer ${token}` },
             withCredentials: true,
@@ -57,7 +57,7 @@ const MyProfileComponent = () => {
   const handleSave = async () => {
     try {
       await axios.put(
-        "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/update-profile",
+        "/api/v1/update-profile",
         formData,
         {
           headers: {
@@ -80,7 +80,7 @@ const MyProfileComponent = () => {
     }
 
     try {
-      const response = await axios.delete("https://vehicle-rental-wheelify-backend.onrender.com/delete-account", {
+      const response = await axios.delete("/delete-account", {
         headers: {
           Authorization: `Bearer ${token}`,
         },

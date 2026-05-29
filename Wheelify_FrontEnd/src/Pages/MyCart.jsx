@@ -11,7 +11,7 @@ const MyCart = () => {
 
   const fetchCart = async () => {
     try {
-      const res = await axios.get("https://vehicle-rental-wheelify-backend.onrender.com/api/v1/get-cart-details", {
+      const res = await axios.get("/api/v1/get-cart-details", {
         headers: { Authorization: `Bearer ${token}` },
         withCredentials: true,
       });
@@ -34,7 +34,7 @@ const MyCart = () => {
   const handleRemove = async (bookingMongoId) => {
     try {
       const res = await axios.post(
-        "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/remove-from-user-cart",
+        "/api/v1/remove-from-user-cart",
         { bookingId: bookingMongoId }, // Send MongoDB _id for removal
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -52,7 +52,7 @@ const MyCart = () => {
   const handleClearCart = async () => {
     try {
       const res = await axios.post(
-        "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/clear-user-cart",
+        "/api/v1/clear-user-cart",
         {},
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -68,7 +68,7 @@ const MyCart = () => {
   const handlePayment = async (booking) => {
     try {
       const res = await axios.post(
-        "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/add-to-history",
+        "/api/v1/add-to-history",
         { bookingId: booking.bookingId }, // Use the custom bookingId string field
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -101,7 +101,7 @@ const MyCart = () => {
       const results = await Promise.allSettled(
         cartItems.map((item) =>
           axios.post(
-            "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/add-to-history",
+            "/api/v1/add-to-history",
             { bookingId: item.bookingId }, // Use the custom bookingId string field
             {
               headers: { Authorization: `Bearer ${token}` },

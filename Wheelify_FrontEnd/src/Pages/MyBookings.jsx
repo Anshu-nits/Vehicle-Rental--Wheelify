@@ -18,7 +18,7 @@ const RentalHistory = () => {
 
   const fetchHistory = async () => {
     try {
-      const res = await axios.get("https://vehicle-rental-wheelify-backend.onrender.com/api/v1/get-rental-history", {
+      const res = await axios.get("/api/v1/get-rental-history", {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.data.success) setHistory(res.data.data);
@@ -64,21 +64,21 @@ const RentalHistory = () => {
   };
 
   const handleCancel = (bookingId) => handleAction(
-    "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/cancel-booking", 
+    "/api/v1/cancel-booking", 
     bookingId, 
     "Are you sure you want to cancel this booking?", 
     "Booking cancelled successfully!"
   );
 
   const handlePickup = (bookingId) => handleAction(
-    "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/mark-pickedup", 
+    "/api/v1/mark-pickedup", 
     bookingId, 
     "Mark this bike as picked up?", 
     "Bike marked as picked up successfully!"
   );
 
   const handleDrop = (bookingId) => handleAction(
-    "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/mark-returned", 
+    "/api/v1/mark-returned", 
     bookingId, 
     "Mark this bike as returned?", 
     "Bike marked as returned successfully!"
@@ -118,7 +118,7 @@ const RentalHistory = () => {
     setRatingLoading(true);
     try {
       const response = await axios.post(
-        `https://vehicle-rental-wheelify-backend.onrender.com/api/v1/add-bike-rating/${bookingId}`,
+        `/api/v1/add-bike-rating/${bookingId}`,
         { rating, review: review.trim() },
         { headers: { Authorization: `Bearer ${token}` } }
       );

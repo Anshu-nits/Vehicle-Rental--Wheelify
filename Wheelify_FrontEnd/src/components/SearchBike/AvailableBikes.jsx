@@ -10,7 +10,7 @@ import {
   FaSadTear,
 } from "react-icons/fa";
 import axios from "axios";
-import { AuthContext } from "../../AuthContext/AuthContext.JSX";
+import { AuthContext } from "../../AuthContext/AuthContext.jsx";
 
 const AvailableBikes = () => {
   const locationState = useLocation().state;
@@ -38,13 +38,16 @@ const AvailableBikes = () => {
     try {
       setLoading(true);
       const { data } = await axios.post(
-        "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/search-available-bikes",
+        "/api/v1/search-available-bikes",
         formData,
-          {
-            headers: { Authorization: `Bearer ${token}` },
-            withCredentials: true,
-          }
-        );
+        {
+         headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          withCredentials: true,
+        }
+      );
       setLoading(false);
       if (data.success) {
         setBikes(data.bikes || []); // Ensure bikes is always an array
@@ -88,7 +91,7 @@ const AvailableBikes = () => {
       };
 
       const response = await axios.post(
-        "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/add-to-user-cart",
+        "/api/v1/add-to-user-cart",
         bookingPayload,
         {
           headers: {
@@ -325,6 +328,3 @@ const AvailableBikes = () => {
 };
 
 export default AvailableBikes;
-
-
- 

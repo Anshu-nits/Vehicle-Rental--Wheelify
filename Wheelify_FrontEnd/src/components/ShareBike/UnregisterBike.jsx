@@ -20,12 +20,12 @@ const ManageBike = () => {
 
   const fetchBikes = async () => {
     try {
-      const res = await axios.get("https://vehicle-rental-wheelify-backend.onrender.com/api/v1/my-bikes", {
+      const res = await axios.get("/api/v1/my-bikes", {
         headers: { Authorization: `Bearer ${token}` },
       });
       setBikes(res.data.data);
     } catch (error) {
-      console.error("Error fetching bikes:", error);
+      console.error("Error fetching bikes:", error);                 
     }
   };
 
@@ -51,7 +51,7 @@ const ManageBike = () => {
   const handleUnregister = async (bikeId) => {
     try {
       const res = await axios.post(
-        "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/unregister-bike",
+        "/api/v1/unregister-bike",
         { bikeId },
         { headers: { Authorization: `Bearer ${token}` } }
       );

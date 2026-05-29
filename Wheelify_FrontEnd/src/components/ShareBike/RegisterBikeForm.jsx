@@ -18,7 +18,7 @@ const RegisterBikeForm = () => {
 
     try {
       const response = await axios.post(
-        "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/register-bike",
+        "/api/v1/register-bike",
         formData,
         {
           headers: {

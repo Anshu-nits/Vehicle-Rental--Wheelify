@@ -15,7 +15,7 @@ const MyRegisteredBikes = () => {
   useEffect(() => {
     const fetchBikes = async () => {
       try {
-        const res = await axios.get("https://vehicle-rental-wheelify-backend.onrender.com/api/v1/my-bikes", {
+        const res = await axios.get("/api/v1/my-bikes", {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -67,7 +67,7 @@ const MyRegisteredBikes = () => {
     setIsSubmitting(true);
     try {
       const response = await axios.post(
-        `https://vehicle-rental-wheelify-backend.onrender.com/api/v1/add-bike-rating/${bikeId}`,
+        `/api/v1/add-bike-rating/${bikeId}`,
         {
           rating: rating,
           review: review.trim(),

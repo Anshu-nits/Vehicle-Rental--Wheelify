@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { Phone, Mail } from 'lucide-react';
 import axios from 'axios';
+import { AuthContext } from "../../AuthContext/AuthContext.jsx";
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({
@@ -16,11 +17,19 @@ const ContactUs = () => {
       [e.target.name]: e.target.value,
     }));
   };
-
+  
+  const { token } = useContext(AuthContext);
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("https://vehicle-rental-wheelify-backend.onrender.com/api/v1/contact", formData); // change base URL if needed
+      const res = await axios.post('/api/v1/contact',
+      formData,
+      {
+          headers: {
+            Authorization: `Bearer ${token}`,
+           },
+          withCredentials: true,
+       }); // change base URL if needed
       if (res.data.success) {
         alert('Thank you for reaching out! We will contact you soon.');
         setFormData({

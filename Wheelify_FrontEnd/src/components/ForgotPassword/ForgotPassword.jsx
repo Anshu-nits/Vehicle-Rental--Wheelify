@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaBiking, FaEye, FaEyeSlash } from 'react-icons/fa';
 import axios from 'axios';
+import { AuthContext } from '../../AuthContext/AuthContext.jsx';
 
 const SignupForm = () => {
+    const { token } = useContext(AuthContext);
     const [formData, setFormData] = useState({
         email: '',
         password: '',
@@ -21,9 +23,12 @@ const SignupForm = () => {
 
         try {
             // Call the generate OTP API
-            const response = await axios.post("https://vehicle-rental-wheelify-backend.onrender.com/api/v1/generate-otp", {
+            const response = await axios.post("/api/v1/generate-otp", {
                 email: formData.email,
-            });
+            },{
+            headers: { Authorization: `Bearer ${token}` },
+            withCredentials: true,
+          });
 
             if (response.data.success) {
                 alert("OTP sent to your email.");

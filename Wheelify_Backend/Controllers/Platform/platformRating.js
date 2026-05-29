@@ -72,7 +72,9 @@ const getTopRatings = async (req, res) => {
       .sort({ rating: -1, createdAt: -1 }) // Sort by rating desc, then by newest
       .limit(3);
 
-    const testimonials = topRatings.map(rating => ({
+    const testimonials = topRatings
+    .filter(rating => rating.user) // Remove ratings whose user was deleted
+    .map(rating => ({
       id: rating._id,
       name: rating.user.name,
       stars: rating.rating,

@@ -31,10 +31,10 @@ const WalletPage = () => {
   // API endpoint mapping for different transaction types
   const getApiEndpoint = (tabType) => {
     const endpoints = {
-      "All": "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/get-transaction-history",
-      "Deposits": "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/get-deposit-history",
-      "Withdrawals": "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/get-withdrawal-history",
-      "Refunds": "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/get-refund-history"
+      "All": "/api/v1/get-transaction-history",
+      "Deposits": "/api/v1/get-deposit-history",
+      "Withdrawals": "/api/v1/get-withdrawal-history",
+      "Refunds": "/api/v1/get-refund-history"
     };
     return endpoints[tabType] || endpoints["All"];
   };
@@ -51,7 +51,7 @@ const WalletPage = () => {
       setError(null);
 
       const [balanceRes, transactionRes] = await Promise.all([
-        axios.get("https://vehicle-rental-wheelify-backend.onrender.com/api/v1/get-profile-details", {
+        axios.get("/api/v1/get-profile-details", {
           headers: { Authorization: `Bearer ${token}` },
           withCredentials: true,
         }),
@@ -148,7 +148,7 @@ const WalletPage = () => {
     try {
       setDepositLoading(true);
       const res = await axios.post(
-        "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/deposit-money",
+        "/api/v1/deposit-money",
         {},
         {
           headers: {
@@ -184,7 +184,7 @@ const WalletPage = () => {
     try {
       setWithdrawLoading(true);
       const res = await axios.post(
-        "https://vehicle-rental-wheelify-backend.onrender.com/api/v1/withdraw-money",
+        "/api/v1/withdraw-money",
         {},
         {
           headers: {

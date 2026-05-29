@@ -14,7 +14,7 @@ const BikeDetail = () => {
     useEffect(() => {
         const fetchBikeDetail = async () => {
             try {
-                const res = await axios.get(`https://vehicle-rental-wheelify-backend.onrender.com/api/v1/bike/${id}`, {
+                const res = await axios.get(`/api/v1/bike/${id}`, {
                     headers: {
                         Authorization: `Bearer ${token}`,
                     },

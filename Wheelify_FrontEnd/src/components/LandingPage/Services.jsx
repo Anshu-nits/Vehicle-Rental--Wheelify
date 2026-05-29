@@ -1,5 +1,3 @@
-// Services.jsx
-
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { AuthContext } from '../../AuthContext/AuthContext';
@@ -21,7 +19,9 @@ const Testimonials = () => {
 
   const fetchTestimonials = async () => {
     try {
-      const { data } = await axios.get("https://vehicle-rental-wheelify-backend.onrender.com/api/v1/get-top-rating");
+      const { data } = await axios.get("/api/v1/get-top-rating");
+
+      console.log(data);
 
       if (data.success) {
         setTestimonials(data.data);
@@ -36,7 +36,7 @@ const Testimonials = () => {
   // Fetch user's existing rating
   const fetchUserRating = async () => {
     try {
-      const { data } = await axios.get("https://vehicle-rental-wheelify-backend.onrender.com/api/v1/my-rating", {
+      const { data } = await axios.get("/api/v1/my-rating", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -69,7 +69,7 @@ const Testimonials = () => {
 
   const handleRatingSubmit = async (ratingData) => {
     try {
-      const { data } = await axios.post("https://vehicle-rental-wheelify-backend.onrender.com/api/v1/rate-platform", ratingData, {
+      const { data } = await axios.post("/api/v1/rate-platform", ratingData, {
         headers: {
           Authorization: `Bearer ${token}`
         }
